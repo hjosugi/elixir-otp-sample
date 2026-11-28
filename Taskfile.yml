@@ -1,0 +1,28 @@
+version: '3'
+
+tasks:
+  default:
+    desc: 操作一覧
+    cmds:
+      - task --list
+
+  setup:
+    desc: 必要なツールと依存関係を準備
+    cmds:
+      - "mix compile --warnings-as-errors"
+
+  run:
+    desc: OTP の監督とカウンターを起動
+    cmds:
+      - "mix run demo.exs"
+
+  test:
+    desc: サンプルの動作をテスト
+    cmds:
+      - "mix test --warnings-as-errors"
+
+  shell:
+    desc: 対話シェルでアプリを操作
+    interactive: true
+    cmds:
+      - iex -S mix
